@@ -1,0 +1,25 @@
+{% extends 'ad_agency/common/layout1.html' %}
+{% load static %}
+{% block content %}
+<div class="panel-body1">
+                       <table class="table">
+                        <h1 style="Text-align:center;">AD_TYPE</h1>
+                          <tbody>
+                            <tr>
+                                    <tr><th>AD_ID</th><td>{{ad_object.id}}</td></tr>
+                                    <tr><th>Title</th><td>{{ad_object.title}}</td></tr>
+                                    <tr><th>Size</th><td>{{ad_object.size}}</td></tr>
+                                    <tr><th>Description</th><td>{{ad_object.description}}</td></tr>
+                                    <tr><th>Price</th><td>₹ {{ad_object.price}}</td></tr>
+                                    <tr><th>Ad_Page</th><td>{{ad_object.adpage}}</td></tr>
+                                    <tr><th>Ad Category</th><td>{{ad_object.category}}</td></tr>
+                                    <tr><th>Logo</th><td><!-- {{ad_object.logo}} -->
+                                    <img src="/media/ad_type/{{ad_object.logo}}" style="height: 100px;width: 100px;"></td></tr>
+                                    <tr><th>Mode</th><td>{{ad_object.mode}}</td></tr>
+                              </tr>
+          
+                            </tr>
+                          </tbody>
+                        </table>
+                        </div>
+{% endblock %}

@@ -1,0 +1,192 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="en">
+    
+<!-- Mirrored from template.hasthemes.com/koparion/koparion/cart.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 05 Jan 2022 05:55:33 GMT -->
+<head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ADVIBE site</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+          <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'customer/img/favicon.png' %}">
+
+    <!-- all css here -->
+    <!-- bootstrap v3.3.6 css -->          
+    <link rel="stylesheet" href="{% static 'customer/css/bootstrap.min.css' %}">    
+    <!-- animate css -->
+    <link rel="stylesheet" href="{% static 'customer/css/animate.css' %}">
+    <!-- meanmenu css -->
+    <link rel="stylesheet" href="{% static 'customer/css/meanmenu.min.css' %}">
+    <!-- owl.carousel css -->
+    <link rel="stylesheet" href="{% static 'customer/css/owl.carousel.css' %}">
+    <!-- font-awesome css -->
+    <link rel="stylesheet" href="{% static 'customer/css/font-awesome.min.css' %}">
+    <!-- flexslider.css-->
+    <link rel="stylesheet" href="{% static 'customer/css/flexslider.css' %}">
+    <!-- chosen.min.css-->
+    <link rel="stylesheet" href="{% static 'customer/css/chosen.min.css' %}">
+    <!-- style css -->
+    <link rel="stylesheet" href="{% static 'customer/style.css' %}">
+    <!-- responsive css -->
+    <link rel="stylesheet" href="{% static 'customer/css/responsive.css' %}">
+    <!-- modernizr css -->
+    <script src="{% static 'customer/js/vendor/modernizr-2.8.3.min.js' %}"></script>
+    <style>
+      th{
+        font-weight: bolder;
+      }
+    </style>
+    </head>
+    <body class="cart">
+        <!--[if lt IE 8]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+        <![endif]-->
+
+        <!-- Add your site or application content here -->
+		<!-- header-area-start -->
+        <header>
+			<!-- header-top-area-start -->
+      {% include 'customer/common/header.html' %}
+		</header>
+		<!-- header-area-end -->
+		<!-- breadcrumbs-area-start -->
+		<div class="breadcrumbs-area mb-70">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="breadcrumbs-menu">
+							<ul>
+								<li><a href="#">Home</a></li>
+								<li><a href="#" class="active"style="color:black;">order-table</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- breadcrumbs-area-end -->
+		<!-- entry-header-area-start -->
+		<div class="entry-header-area">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="entry-header-title" style="text-align: center;">
+							<h2>My Orders</h2>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- entry-header-area-end -->
+		<!-- cart-main-area-start -->
+		<div class="cart-main-area mb-70">
+			<div class="container">
+        {% if order_obj %}
+				<div class="row" style="width: max-content;margin-left: -15%;">
+					<div class="col-lg-12">
+						<form action="#">
+							<div class="table-content table-responsive mb-15">
+								<table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                          <th style="font-weight: bolder;background-color: rgb(23, 23, 23);color: whitesmoke;" scope="col">order-id</th>
+                                          <th style="font-weight: bolder;background-color: rgb(23, 23, 23);color: whitesmoke;" scope="col">size</th>
+                                          <th style="font-weight: bolder;background-color: rgb(23, 23, 23);color: whitesmoke;" scope="col">PageNo</th>
+                                          <th style="font-weight: bolder;background-color: rgb(23, 23, 23);color: whitesmoke;" scope="col">Subject</th>
+                                          <!-- <th style="font-weight: bolder;background-color: rgb(23, 23, 23);color: whitesmoke;" scope="col">description</th> -->
+                                          <th style="font-weight: bolder;background-color: rgb(23, 23, 23);color: whitesmoke;" scope="col">image</th>
+                                          <th style="font-weight: bolder;background-color: rgb(23, 23, 23);color: whitesmoke;" scope="col">price</th>
+                                          <th style="font-weight: bolder;background-color: rgb(23, 23, 23);color: whitesmoke;" scope="col">publish_date</th>
+                                          <th style="font-weight: bolder;background-color: rgb(23, 23, 23);color: whitesmoke;" scope="col">order_date</th>
+                                          <th style="font-weight: bolder;background-color: rgb(23, 23, 23);color: whitesmoke;" scope="col">publish mode</th>
+                                          <th style="font-weight: bolder;background-color: rgb(23, 23, 23);color: whitesmoke;" scope="col">Agency name</th>
+                                          <th style="font-weight: bolder;background-color: rgb(23, 23, 23);color: whitesmoke;" scope="col">Action</th>
+                                        </tr>
+                                      </thead>
+                                    <tbody>
+                                      {% for item in order_obj %}
+                                        {% if not item.is_canceled %}
+                                          <tr>
+                                        {% else %}
+                                          <tr style="background-color: lightgrey;">
+                                        {% endif %}
+                                            <th scope="row">{{item.id}}</th>
+                                            <td>{{item.size}}</td>
+                                            <td>{{item.page_no}}</td>
+                                            <td style="word-wrap: break-word;width:200px">{{item.subject}}</td>
+                                            <!-- <th>{{item.description|truncatechars:40 }}</th> -->
+                                            <td><img src="/media/user_ads/{{item.image}}" style="height: 100px;"></td>
+                                            <td>₹{{item.price}}</td>
+                                            <td>{{item.publish_date|date:"d/m/Y"}}</td>
+                                            <td>{{item.date|date:"d/m/Y"}}</td>
+                                            <td>{{item.mode}}</td>
+                                            <td>{{item.ad_agency}}</td>
+                                            <td>
+                                              {% if not item.is_canceled %}
+                                                  <a href="/customer/cancle_confirm_page/{{item.id}}/" class="btn btn-outline-danger">Cancel Order</a><br><br>
+                                                  <a href="/customer/invoice_action/{{item.id}}/" class="btn btn-outline-success">Download Invoice</a>
+                                             
+                                              {% else %}
+                                                <b style="color: #dc3545;">This order is canceled by you</b>
+                                              {% endif %}
+                                            </td>
+                                          </tr>
+                                        
+                                      {% endfor %}
+                                      <!-- <a href="/customer/invoice_page/">invoice</a> -->
+                                    </tbody>
+                                </table>
+							</div>
+						</form>
+					</div>
+				</div>
+        {% else %}
+        <h1>You have not ordered anything.</h1>
+        <h5>Want to post an ad?<a class="btn btn-dark ml-2" href="/customer/ad/">Click Here</a></h5>
+        {% endif %}
+	</div>
+</div>
+		<!-- cart-main-area-end -->
+		<!-- footer-area-start -->
+		 <!-- footer-area-start -->
+    <footer>
+       {% include 'customer/common/footer.html' %}
+    </footer>
+    <!-- footer-area-end -->		
+		
+	 <!-- all js here -->
+    <!-- jquery latest version -->
+    <script src="{% static 'customer/js/vendor/jquery-1.12.4.min.js' %"}></script>
+    <!-- popper js -->
+    <script src="{% static 'customer/js/popper.min.js' %}"></script>
+    <!-- bootstrap js -->
+    <script src="{% static 'customer/js/bootstrap.min.js' %}"></script>
+    <!-- owl.carousel js -->
+    <script src="{% static 'customer/js/owl.carousel.min.js' %}"></script>
+    <!-- meanmenu js -->
+    <script src="{% static 'customer/js/jquery.meanmenu.js' %}"></script>
+    <!-- wow js -->
+    <script src="{% static 'customer/js/wow.min.js' %}"></script>
+    <!-- jquery.parallax-1.1.3.js -->
+    <script src="{% static 'customer/js/jquery.parallax-1.1.3.js' %}"></script>
+    <!-- jquery.countdown.min.js -->
+    <script src="{% static 'customer/js/jquery.countdown.min.js' %}"></script>
+    <!-- jquery.flexslider.js -->
+    <script src="{% static 'customer/js/jquery.flexslider.js' %}"></script>
+    <!-- chosen.jquery.min.js -->
+    <script src="{% static 'customer/js/chosen.jquery.min.js' %}"></script>
+    <!-- jquery.counterup.min.js -->
+    <script src="{% static 'customer/js/jquery.counterup.min.js' %}"></script>
+    <!-- waypoints.min.js -->
+    <script src="{% static 'customer/js/waypoints.min.js' %}"></script>
+    <!-- plugins js -->
+    <script src="{% static 'customer/js/plugins.js' %}"></script>
+    <!-- main js -->
+    <script src="{% static 'customer/js/main.js' %}"></script>
+    </body>
+
+<!-- Mirrored from template.hasthemes.com/koparion/koparion/cart.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 05 Jan 2022 05:55:33 GMT -->
+</html>

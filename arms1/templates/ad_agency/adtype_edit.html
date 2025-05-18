@@ -1,0 +1,129 @@
+{% extends 'ad_agency/common/layout1.html' %}
+{% block content %}
+<div class="graphs">
+                    <h3 class="blank1" style="text-align: center;">AD-TYPE EDIT FORM</h3>
+                        <div class="tab-content">
+                        <div class="tab-pane active" id="horizontal-form">
+                            {% if messages %} {% for message in messages %}
+<div class="alert alert-{{ message.tags }}">{{ message }}</div>
+{% endfor %} {% endif %}
+                            <form action="/ad_agency/adtype_edit_action/"method="post"class="form-horizontal"enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <div class="form-group">
+                                    <label for="disabledinput" class="col-sm-2 control-label">Title</label>
+                                    <div class="col-sm-8">
+                                        <input  type="text" name="title"class="form-control1" id="disabledinput" value="{{cat_obj.title}}" readonly placeholder="Enter Title" required>
+                                        <small>You can't change the title</small>
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="selector1" class="col-sm-2 control-label">Size</label>
+                                    <div class="col-sm-8"><select name="size" id="sizedropdown" class="form-control1" required>
+                                        <option>2x2</option>
+                                        <option>3x3</option>
+                                        <option>4x4</option>
+                                        <option>6x6</option>
+                                    </select></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="txtarea1" class="col-sm-2 control-label">Description</label>
+                                    <div class="col-sm-4"><textarea name="description" id="txtarea1" cols="50" rows="4" class="form-control1" required>{{cat_obj.description}}</textarea></div>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="disabledinput" class="col-sm-2 control-label">Enter Price</label>
+                                    <div class="col-sm-8">
+                                        <input type="number"name="price" value="{{cat_obj.price}}" class="form-control1" id="disabledinput" placeholder="Enter Price" required>
+                                    </div>
+                                </div>
+                                <input type="number"name="ad_id" hidden value="{{cat_obj.id}}" class="form-control1" id="disabledinput" required>
+
+                                <div class="form-group">
+                                    <label for="selector1" class="col-sm-2 control-label">Category</label>
+                                    <div class="col-sm-8"><select name="category" id="categorydropdown" class="form-control1" required>
+                                    {% for i in category_obj %}
+                                        <option>{{i.category_name}}</option>
+                                    {% endfor %}
+                                    </select></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="selector1" class="col-sm-2 control-label">Ad Page</label>
+                                    <div class="col-sm-8"><select id="pagedropdown"name="adpage" class="form-control1" required>
+                                        <option>1</option>
+                                        <option>2</option>
+                                        <option>3</option>
+                                        <option>4</option>
+                                        <option>5</option>
+                                        <option>7</option>
+                                        <option>8</option>
+                                        <option>9</option>
+                                        <option>10</option>
+                                        <option>11</option>
+                                        <option>12</option>
+                                        <option>13</option>
+                                        <option>14</option>
+                                        <option>15</option>
+                                        <option>16</option>
+                                        <option>17</option>
+                                        <option>18</option>
+                                        <option>19</option>
+                                        <option>20</option>
+                                        <option>21</option>
+                                        <option>22</option>
+                                        <option>23</option>
+                                        <option>24</option>
+
+                                    </select></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="disabledinput" class="col-sm-2 control-label">Old Logo</label>
+                                    <div class="col-sm-8">
+                                        <input type="text"name="oldlogo" value="{{cat_obj.logo}}" readonly class="form-control1" id="disabledinput" placeholder="" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="disabledinput" class="col-sm-2 control-label">New Logo</label>
+                                    <div class="col-sm-8">
+                                        <input type="file"name="newlogo" class="form-control1" id="disabledinput" placeholder="" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="selector1" class="col-sm-2 control-label">Mode</label>
+                                    <div class="col-sm-8"><select name="mode" id="modedropdown" class="form-control1" required>
+                                        <option>Offline newspaper</option>
+                                        <option>Online newspaper</option>
+                                        <option>Both</option>
+                                    </select></div>
+                                </div>
+
+                                <div class="row">
+                                <div class="col-sm-8 col-sm-offset-2">
+                                    <button class="btn-success btn" style="padding-top: 8px;padding-bottom: 8px;" type="submit">Edit</button>
+                                    <a href="/ad_agency/deshboard/" class="btn-default btn">Cancel</a>
+                                </div>
+                            </div>
+                            </form>
+                        </div>
+                    </div>
+                    <script>
+                        // Retrieve the value from the database
+                        var valueFromDB1 = "{{cat_obj.size}}";
+                        var valueFromDB2 = "{{cat_obj.category}}";
+                        var valueFromDB3 = "{{cat_obj.adpage}}"; 
+                        var valueFromDB4 = "{{cat_obj.mode}}";   // Assuming data_from_db is a string
+                        
+                        // Set the selected option based on the value from the database
+                        document.getElementById('sizedropdown').value = valueFromDB1;
+                        document.getElementById('categorydropdown').value = valueFromDB2;
+                        document.getElementById('pagedropdown').value = valueFromDB3;
+                        document.getElementById('modedropdown').value = valueFromDB4;
+                    </script>
+{% endblock %}

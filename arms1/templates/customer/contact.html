@@ -1,0 +1,248 @@
+{% load static %}
+
+<!doctype html>
+<html class="no-js" lang="en">
+    
+<!-- Mirrored from template.hasthemes.com/koparion/koparion/contact.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 05 Jan 2022 05:55:58 GMT -->
+<head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ADVIBE site</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+         <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'customer/img/favicon.png' %}">
+
+    <!-- all css here -->
+    <!-- bootstrap v3.3.6 css -->          
+    <link rel="stylesheet" href="{% static 'customer/css/bootstrap.min.css' %}">    
+    <!-- animate css -->
+    <link rel="stylesheet" href="{% static 'customer/css/animate.css' %}">
+    <!-- meanmenu css -->
+    <link rel="stylesheet" href="{% static 'customer/css/meanmenu.min.css' %}">
+    <!-- owl.carousel css -->
+    <link rel="stylesheet" href="{% static 'customer/css/owl.carousel.css' %}">
+    <!-- font-awesome css -->
+    <link rel="stylesheet" href="{% static 'customer/css/font-awesome.min.css' %}">
+    <!-- flexslider.css-->
+    <link rel="stylesheet" href="{% static 'customer/css/flexslider.css' %}">
+    <!-- chosen.min.css-->
+    <link rel="stylesheet" href="{% static 'customer/css/chosen.min.css' %}">
+    <!-- style css -->
+    <link rel="stylesheet" href="{% static 'customer/style.css' %}">
+    <!-- responsive css -->
+    <link rel="stylesheet" href="{% static 'customer/css/responsive.css' %}">
+    <!-- modernizr css -->
+    <script src="{% static 'customer/js/vendor/modernizr-2.8.3.min.js' %}"></script>
+    </head>
+    <body class="contact">
+        <!--[if lt IE 8]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+        <![endif]-->
+
+        <!-- Add your site or application content here -->
+		<!-- header-area-start -->
+        <header>
+	     <!-- header-top-area-start -->
+		   {% include 'customer/common/header.html' %}
+		</header>
+		<!-- header-area-end -->
+		<!-- breadcrumbs-area-start -->
+		<div class="breadcrumbs-area mb-70">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="breadcrumbs-menu">
+							<ul>
+								<li><a href="#">Home</a></li>
+								<li><a href="#" class="active"style="color:black;">Contact Us</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- breadcrumbs-area-end -->
+	
+		<!-- contact-area-start -->
+		<div class="contact-area mb-70">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-6 col-md-6 col-12">
+						<div class="contact-info">
+							<h3>Get in touch</h3>
+							<ul>
+								<li>
+									<i class="fa fa-map-marker"></i>
+									<span>Address: </span>
+								    2 Tulsi Shyam Society, Viratnagar , Ahmedabad. 							
+								</li>
+								<li>
+									<i class="fa fa-envelope"></i>
+									<span>Phone: </span>
+									+91 9173297864
+								</li>
+								<li>
+									<i class="fa fa-mobile"></i>
+									<span>Email: </span>
+									<a href="#">djrajguru0908@gmail.com</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-lg-6 col-md-6 col-12">
+						<div class="contact-form">
+							<h3><i class="fa fa-envelope-o"></i>Leave a Message</h3>
+                            {% if msg %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{msg}}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                {% endif %}
+                            <form id="contact-form" action="/customer/contactus_action/" method="post">
+                                {% csrf_token %}
+                                <div class="row">
+                                    {% if 'islogin' in request.session and request.session.islogin  %}
+                                      {% if customer_obj %}
+                                        <div class="col-lg-6">
+                                            <div class="single-form-3">
+                                                <input name="name" id="textArea" class="form-control" type="text" placeholder="Name" value="{{customer_obj.firstname}} {{customer_obj.lastname}}" readonly style="border-color: black;">
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="single-form-3">
+                                                <input name="email" class="form-control" type="email" placeholder="Email" value="{{customer_obj.email}}" readonly style="border-color: black;">
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <div class="single-form-3">
+                                                <input name="contact" pattern="[0-9]{10}" class="form-control" type="text" placeholder="Contact" value="{{customer_obj.phone}}" readonly required style="border-color: black;font-family: Arial, Helvetica, sans-serif;">
+                                            </div>
+                                        </div>
+                                      {% endif %}
+                                    {% else %}
+
+                                        <div class="col-lg-6">
+                                            <div class="single-form-3">
+                                                <input name="name" id="textArea" class="form-control" type="text" placeholder="Name" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="single-form-3">
+                                                <input name="email" class="form-control" type="email" placeholder="Email" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <div class="single-form-3">
+                                                <input name="contact" class="form-control" type="text" pattern="[0-9]{10}" placeholder="Contact" required>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                    <div class="col-lg-12">
+                                        <div class="single-form-3">
+                                            <input name="subject" class="form-control" type="text" placeholder="Subject" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                         <div class="single-form-3">
+                                            <textarea name="message" minlength="20" class="form-control" placeholder="Message" required></textarea>
+                                            <button class="submit" type="submit">SEND MESSAGE</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <p class="form-messege"></p>
+						</div>	
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- contact-area-end -->
+		<!-- footer-area-start -->
+		 <!-- footer-area-start -->
+    <footer>
+       {% include 'customer/common/footer.html' %}
+    </footer>
+    <!-- footer-area-end -->
+		
+    <script>
+        // Get the textarea element
+const textArea = document.getElementById('textArea');
+
+// Add event listener for input events
+textArea.addEventListener('input', function(event) {
+    const inputValue = event.target.value;
+    
+    // Define your pattern (only allowing text)
+    const pattern = /^[a-zA-Z\s]*$/; // Allows only letters (both upper and lower case) and spaces
+
+    // Test the input value against the pattern
+    if (!pattern.test(inputValue)) {
+        // If the input doesn't match the pattern, clear the textarea or provide feedback to the user
+        event.target.value = ''; // Clear the textarea
+        // Optionally, you can provide feedback to the user
+        alert('Only text is allowed!');
+    }
+});
+
+    </script>
+		
+	 <!-- all js here -->
+    <!-- jquery latest version -->
+    <script src="{% static 'customer/js/vendor/jquery-1.12.4.min.js' %"}></script>
+    <!-- popper js -->
+    <script src="{% static 'customer/js/popper.min.js' %}"></script>
+    <!-- bootstrap js -->
+    <script src="{% static 'customer/js/bootstrap.min.js' %}"></script>
+    <!-- owl.carousel js -->
+    <script src="{% static 'customer/js/owl.carousel.min.js' %}"></script>
+    <!-- meanmenu js -->
+    <script src="{% static 'customer/js/jquery.meanmenu.js' %}"></script>
+    <!-- wow js -->
+    <script src="{% static 'customer/js/wow.min.js' %}"></script>
+    <!-- jquery.parallax-1.1.3.js -->
+    <script src="{% static 'customer/js/jquery.parallax-1.1.3.js' %}"></script>
+    <!-- jquery.countdown.min.js -->
+    <script src="{% static 'customer/js/jquery.countdown.min.js' %}"></script>
+    <!-- jquery.flexslider.js -->
+    <script src="{% static '/customer/js/jquery.flexslider.js' %}"></script>
+    <!-- chosen.jquery.min.js -->
+    <script src="{% static 'customer/js/chosen.jquery.min.js' %}"></script>
+    <!-- jquery.counterup.min.js -->
+    <script src="{% static 'customer/js/jquery.counterup.min.js' %}"></script>
+    <!-- waypoints.min.js -->
+    <script src="{% static 'customer/js/waypoints.min.js' %}"></script>
+    <!-- plugins js -->
+    <script src="{% static 'customer/js/plugins.js' %}"></script>
+    <!-- main js -->
+    <script src="{% static 'customer/js/main.js' %}"></script>		<!-- googleapis -->
+		<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBMlLa3XrAmtemtf97Z2YpXwPLlimRK7Pk"></script>
+		<script>
+			/* Google Map js */
+			function initialize() {
+			  var mapOptions = {
+				zoom: 15,
+				scrollwheel: false,
+				center: new google.maps.LatLng(40.740610, -73.935242)
+			  };
+
+			  var map = new google.maps.Map(document.getElementById('googleMap'),
+				  mapOptions);
+
+			  var marker = new google.maps.Marker({
+				position: map.getCenter(),
+				animation:google.maps.Animation.BOUNCE,
+				icon: 'img/map.png',
+				map: map
+			  });
+
+			}
+			google.maps.event.addDomListener(window, 'load', initialize);
+		</script>
+    </body>
+
+<!-- Mirrored from template.hasthemes.com/koparion/koparion/contact.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 05 Jan 2022 05:55:59 GMT -->
+</html>

@@ -1,0 +1,157 @@
+{% load static %}
+
+<!doctype html>
+<html class="no-js" lang="en">
+    
+<!-- Mirrored from template.hasthemes.com/koparion/koparion/login.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 05 Jan 2022 05:55:33 GMT -->
+<head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ADVIBE site</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+       
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'customer/img/favicon.png' %}">
+
+    <!-- all css here -->
+    <!-- bootstrap v3.3.6 css -->          
+    <link rel="stylesheet" href="{% static 'customer/css/bootstrap.min.css' %}">    
+    <!-- animate css -->
+    <link rel="stylesheet" href="{% static 'customer/css/animate.css' %}">
+    <!-- meanmenu css -->
+    <link rel="stylesheet" href="{% static 'customer/css/meanmenu.min.css' %}">
+    <!-- owl.carousel css -->
+    <link rel="stylesheet" href="{% static 'customer/css/owl.carousel.css' %}">
+    <!-- font-awesome css -->
+    <link rel="stylesheet" href="{% static 'customer/css/font-awesome.min.css' %}">
+    <!-- flexslider.css-->
+    <link rel="stylesheet" href="{% static 'customer/css/flexslider.css' %}">
+    <!-- chosen.min.css-->
+    <link rel="stylesheet" href="{% static 'customer/css/chosen.min.css' %}">
+    <!-- style css -->
+    <link rel="stylesheet" href="{% static 'customer/style.css' %}">
+    <!-- responsive css -->
+    <link rel="stylesheet" href="{% static 'customer/css/responsive.css' %}">
+    <!-- modernizr css -->
+    <script src="{% static 'customer/js/vendor/modernizr-2.8.3.min.js' %}"></script>
+    </head>
+    <body class="login">
+        <!--[if lt IE 8]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+        <![endif]-->
+
+        <!-- Add your site or application content here -->
+		<!-- header-area-start -->
+        <header>
+
+  <!-- header-top-area-start -->
+       {% include 'customer/common/header.html' %}
+		</header>
+		<!-- header-area-end -->
+		<!-- breadcrumbs-area-start -->
+		<div class="breadcrumbs-area mb-70">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="breadcrumbs-menu">
+							<ul>
+								<li><a href="#">Home</a></li>
+								<li><a href="#" class="active">booking</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- breadcrumbs-area-end -->
+		<form class="f1"> 
+               <h2 align="center">BOOKING</h2>
+      
+			<div class="offset-lg-3 col-lg-6 col-md-12 col-12"> 
+               <label for="exampleFormControlSelect1">Tittle</label><br>
+                <input type="text" class="form-control" name="Booking-id">
+            </div><br>
+            <div class="offset-lg-3 col-lg-6 col-md-12 col-12"> 
+               <label for="exampleFormControlSelect1">Description</label><br>
+               <textarea name="massage" class="form-control" name="message"></textarea>
+              <!-- <input type="text-area" class="form-control" name="Discription">-->
+            </div><br>
+            <div class="offset-lg-3 col-lg-6 col-md-12 col-12"> 
+               <label for="publishDate">Date</label><br>
+                    <input type="date" class="form-control" id="publishDate" name="publishDate"><br>
+            </div><br>
+            <div class="offset-lg-3 col-lg-6 col-md-12 col-12" align="center"> 
+                <!--<div class="single-form-3">
+                    <button class="submit" type="submit">submit</button>
+                </div>-->
+             	  <!--<input type="submit" value="submit" name="submit" id="submit">-->
+             <!--</div><br>-->
+                        <div class="single-register">
+                            <a href="#">submit</a>
+                        </div>
+            </div>            
+
+		</form>
+	<!--          <label for="newspaper">Newspaper Agency:</label>
+                   <select id="newspaper" name="newspaper">
+                        <option value="gujarat_samachar">Gujarat Samachar</option>
+                        <option value="divya_bhaskar">Divya Bhaskar</option>
+      
+                    </select>
+
+                <label for="advertisementTitle">Advertisement Title:</label>
+                    <input type="text" id="advertisementTitle" name="advertisementTitle" placeholder="Enter advertisement title">
+
+                <label for="publishDate">Publish Date:</label>
+                    <input type="date" id="publishDate" name="publishDate">
+
+                <label for="contactName">Contact Name:</label>
+                    <input type="text" id="contactName" name="contactName" placeholder="Enter contact name">
+
+                <label for="contactEmail">Contact Email:</label>
+                     <input type="text" id="contactEmail" name="contactEmail" placeholder="Enter contact email">
+
+                <input type="submit" value="Book Advertisement">
+        </form>-->
+		<!-- user-login-area-end -->
+	 <!-- footer-area-start -->
+    <footer>
+       {% include 'customer/common/footer.html' %}
+    </footer>
+    <!-- footer-area-end -->		
+		
+		 <!-- all js here -->
+    <!-- jquery latest version -->
+    <script src="{% static 'customer/js/vendor/jquery-1.12.4.min.js' %"}></script>
+    <!-- popper js -->
+    <script src="{% static 'customer/js/popper.min.js' %}"></script>
+    <!-- bootstrap js -->
+    <script src="{% static 'customer/js/bootstrap.min.js' %}"></script>
+    <!-- owl.carousel js -->
+    <script src="{% static 'customer/js/owl.carousel.min.js' %}"></script>
+    <!-- meanmenu js -->
+    <script src="{% static 'customer/js/jquery.meanmenu.js' %}"></script>
+    <!-- wow js -->
+    <script src="{% static 'customer/js/wow.min.js' %}"></script>
+    <!-- jquery.parallax-1.1.3.js -->
+    <script src="{% static 'customer/js/jquery.parallax-1.1.3.js' %}"></script>
+    <!-- jquery.countdown.min.js -->
+    <script src="{% static 'customer/js/jquery.countdown.min.js' %}"></script>
+    <!-- jquery.flexslider.js -->
+    <script src="{% static '/customer/js/jquery.flexslider.js' %}"></script>
+    <!-- chosen.jquery.min.js -->
+    <script src="{% static 'customer/js/chosen.jquery.min.js' %}"></script>
+    <!-- jquery.counterup.min.js -->
+    <script src="{% static 'customer/js/jquery.counterup.min.js' %}"></script>
+    <!-- waypoints.min.js -->
+    <script src="{% static 'customer/js/waypoints.min.js' %}"></script>
+    <!-- plugins js -->
+    <script src="{% static 'customer/js/plugins.js' %}"></script>
+    <!-- main js -->
+    <script src="{% static 'customer/js/main.js' %}"></script>
+    </body>
+
+<!-- Mirrored from template.hasthemes.com/koparion/koparion/login.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 05 Jan 2022 05:55:33 GMT -->
+</html>

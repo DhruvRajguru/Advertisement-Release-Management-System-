@@ -1,0 +1,50 @@
+{% extends 'myadmin/common/layout1.html' %}
+{% load static %}
+{% block content %}
+<div class="panel-body1">
+  {% if messages %} {% for message in messages %}
+<div class="alert alert-{{ message.tags }}">{{ message }}</div>
+{% endfor %} {% endif %}
+                       <table class="table">
+                        <h1 style="Text-align:center;">AD_CATEGORY</h1>
+                         <thead>
+                            <tr>
+                                <th>Category Id</th>
+                                <th>Category Name</th>
+                                
+                                <th>Edit</th>
+                                 <th>Delete</th>
+                                
+                                <!---
+                                    <th>Description</th>
+                                <th>Price</th>
+                                <th>Ad_Page</th>
+                                <th>Logo</th>
+                                <th>AgencyID</th>
+                                <th>Edit</th>
+                                <th>Delete</th> -->
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {% for i in cat_obj %}
+                            <tr>
+                                    <td>{{i.id}}</td>
+                                    <td>{{i.category_name}}</td>
+                                    <td><button style="background-color:lightgreen;color:white;border-style: none;"><a href="{% url 'ad_category_edit_page' i.id %}" style="color: white;">Edit</a></button></td>
+                                  <td><button style="background-color:red;color:white;border-style: none;"><a href="{% url 'ad_category_delete_page' i.id %}" style="color: white;">Delete</a></button></td>
+                                  
+                                    <!-- 
+                                        <td>qqwertyuasdfghjklqwertyuiopzxcvbnmasdfghjklqwertyuiopoiuytrewqlkjhgfdsamnbvcxz</td>
+
+                                    <td>3000</td>
+                                    <td>1</td>
+                                    <td></td>
+                                    <td>1</td>
+                                    <td>Edit</td>
+                                    <td>Delete</td> -->
+                              </tr>
+                               {% endfor %}
+                          </tbody>
+                        </table>
+                        </div>
+{% endblock %}

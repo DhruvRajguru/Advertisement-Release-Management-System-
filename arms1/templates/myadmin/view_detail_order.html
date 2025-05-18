@@ -1,0 +1,32 @@
+{% extends 'myadmin/common/layout1.html' %}
+{% load static %}
+{% block content %}
+<div class="panel-body1">
+                       <table class="table">
+                        <h1 style="Text-align:center;">ORDER TABLE</h1>
+                        
+                          <tbody>
+                            
+                                  <tr><th>OrderID</th><th scope="row">{{order_obj.id}}</th></tr>
+                                  <tr> <th>Size</th><td>{{order_obj.size}}</td></tr>
+                                  <tr><th>PageNo</th><td>{{order_obj.page_no}}</td></tr>
+                                  <tr><th>Subject</th><td>{{order_obj.subject}}</td></tr>
+                                  <tr><th>Description</th><td>{{order_obj.description}}</td></tr>
+                          
+                                  <tr><th>Image</th><td><img src="/media/user_ads/{{order_obj.image}}"></td></tr> 
+                                  <tr><th>Price</th><td>{{order_obj.price}}</td></tr>
+                                  <tr><th>Publish Date</th><td>{{order_obj.publish_date|date:"d/m/Y"}}</td></tr>
+                                  <tr><th>Publish Mode</th><td>{{order_obj.mode}}</td></tr>
+                                  <tr><th>Order Date</th><td>{{order_obj.date|date:"d/m/Y"}}</td></tr>
+                                  <tr> <th>User Object</th><td>{{order_obj.customers}}</td></tr>
+                                  <tr> <th>Agency Object</th><td>{{order_obj.ad_agency}}</td></tr>
+                                  {% if order_obj.is_canceled %}  
+                          <tr> <th>Order Canceled?</th><td><b style="color: red;">Yes</b></td></tr>
+                          <tr> <th>Reason</th><td>{{order_obj.cancel_reason}}</td></tr>
+                        {% endif %}
+          
+          
+                          </tbody>
+                        </table>
+                        </div>
+{% endblock %}

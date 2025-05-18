@@ -1,0 +1,52 @@
+{% extends 'ad_agency/common/layout1.html' %}
+{% load static %}
+{% block content %}
+<div class="panel-body1">
+  {% if messages %} {% for message in messages %}
+  <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+  {% endfor %} {% endif %}
+                       <table class="table">
+                        <h1 style="Text-align:center;">AD_TYPE</h1>
+                         <thead>
+                            <tr>
+                                <th>AD_ID</th>
+                                <th>Title</th>
+                                <th>Size</th>
+                                <th>Edit</th>
+                                 <th>Delete</th>
+                                <th>View Details</th>
+                                <!---
+                                    <th>Description</th>
+                                <th>Price</th>
+                                <th>Ad_Page</th>
+                                <th>Logo</th>
+                                <th>AgencyID</th>
+                                <th>Edit</th>
+                                <th>Delete</th> -->
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {% for i in ad_object %}
+                            <tr>
+                                    <td>{{i.id}}</td>
+                                    <td>{{i.title}}</td>
+                                    <td>{{i.size}}</td>
+                                    <td><button style="background-color:lightgreen;color:white;border-style: none;"><a href="{% url 'adtype_edit_page' i.id %}" style="color: white;">Edit</a></button></td>
+                                  <td><button style="background-color:red;color:white;border-style: none;"><a href="{% url 'adtype_delete_page' i.id %}" style="color: white;">Delete</a></button></td>
+                                  
+                                <td><button style="background-color:rgb(51, 135, 231);border-style:none;"><a href="{% url 'view_detail_ad_type' i.id %}"style="color:white;">View Details</a></button></td>
+                                    <!-- 
+                                        <td>qqwertyuasdfghjklqwertyuiopzxcvbnmasdfghjklqwertyuiopoiuytrewqlkjhgfdsamnbvcxz</td>
+
+                                    <td>3000</td>
+                                    <td>1</td>
+                                    <td></td>
+                                    <td>1</td>
+                                    <td>Edit</td>
+                                    <td>Delete</td> -->
+                              </tr>
+                               {% endfor %}
+                          </tbody>
+                        </table>
+                        </div>
+{% endblock %}

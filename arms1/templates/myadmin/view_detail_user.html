@@ -1,0 +1,30 @@
+{% extends 'myadmin/common/layout1.html' %}
+{% load static %}
+{% block content %}
+<div class="panel-body1">
+                       <table class="table">
+                        <h1 style="Text-align:center;">USER TABLE</h1>
+                         
+                          <tbody>
+                            <tr>
+                              {% if customer_obj %}
+                                  <tr><th>UserID</th><th scope="row">{{customer_obj.id}}</th></tr>
+                                  <tr><th>FirstName</th><td>{{customer_obj.firstname}}</td></tr>
+                                  <tr><th>LastName</th><td>{{customer_obj.lastname}}</td></tr>
+                                  <tr><th>Email</th><td>{{customer_obj.email}}</td></tr>
+                                  <tr><th>Password</th><td>{{customer_obj.password}}</td></tr>
+                                  <tr><th>Phone</th><td>{{customer_obj.phone}}</td></tr>
+                                  <tr><th>Address1</th><td>{{customer_obj.address1}}</td></tr> 
+                                  <tr><th>Address2</th><td>{{customer_obj.address2}}</td></tr> 
+                                  <tr><th>City</th><td>{{customer_obj.city}}</td> </tr>
+                                  <tr><th>State</th><td>{{customer_obj.state}}</td></tr>
+                                  <tr><th>Zipcode</th><td>{{customer_obj.zipcode}}</td></tr>
+                                  <tr><th>Date of Account Creation</th><td>{{customer_obj.is_created|date:"d/m/Y"}}</td></tr>
+                              {% endif %}
+                              </tr>
+          
+                            </tr>
+                          </tbody>
+                        </table>
+                        </div>
+{% endblock %}

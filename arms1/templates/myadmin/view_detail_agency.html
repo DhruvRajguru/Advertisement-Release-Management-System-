@@ -1,0 +1,31 @@
+{% extends 'myadmin/common/layout1.html' %}
+{% load static %}
+{% block content %}
+<div class="panel-body1">
+                       <table class="table">
+                        <h1 style="Text-align:center;">AGENCY TABLE</h1>
+                        
+                          <tbody>
+                            
+                                  <tr><th>AgencyID</th><td>{{agency_obj.id}}</td></tr>
+                                  <tr> <th>Agency_Name</th><td>{{agency_obj.agency_name}}</td></tr>
+                                  <tr><th>Email</th><td>{{agency_obj.email}}</td></tr>
+                                  <tr><th>Contact</th><td>{{agency_obj.contact}}</td></tr>
+                                  <tr><th>Address</th><td>{{agency_obj.address}}</td></tr>
+                          
+                                  <!-- <tr><th>AreaId</th><td>{{agency_obj.id}}</td></tr>  -->
+                                  <tr><th>Established_Year</th><td>{{agency_obj.e_year}}</td></tr>
+                                  <tr><th>Staff_Member</th><td>{{agency_obj.staff_member}}</td></tr>
+                                  <tr><th>Image</th><td><img src="/media/{{agency_obj.image}}" style="height: 80px;width: 100px;"></td></tr>
+                                  <tr> <th>Owner_Name</th><td>{{agency_obj.owner_name}}</td></tr>
+                                  <tr> <th>GST_NO</th><td>{{agency_obj.gst_no}}</td></tr>
+                                  <tr> <th>Reg_No</th><td>{{agency_obj.reg_no}}</td></tr>
+                                  <tr> <th>Reg_Date</th><td>{{agency_obj.reg_date}}</td></tr>
+                                  <tr> <th>Password</th><td>{{agency_obj.password}}</td></tr>
+                                  
+                                  
+                                
+                          </tbody>
+                        </table>
+                        </div>
+{% endblock %}

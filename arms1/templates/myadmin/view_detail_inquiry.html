@@ -1,0 +1,27 @@
+{% extends 'myadmin/common/layout1.html' %}
+{% load static %}
+{% block content %}
+<div class="panel-body1">
+                       <table class="table">
+                        <h1 style="Text-align:center;"> INQUIRY TABLE</h1>
+                          <tbody>
+                            <tr>
+                                  <tr><th>Inquiry_Id</th><td>{{inquiry_obj.id}}</td></tr>
+                                  <tr><th>Name</th><td>{{inquiry_obj.name}}</td></tr>
+                                  <tr><th>Email</th><td>{{inquiry_obj.email}}</td></tr>
+                                  <tr><th>Contact</th><td>{{inquiry_obj.contact}}</td></tr>
+                                  <tr><th>Message</th><td>{{inquiry_obj.message}}</td></tr>
+                                  <tr><th>Date</th><td>{{inquiry_obj.inquiry_date|date:"d/m/Y"}}</td></tr>
+                                {% if inquiry_obj.User_object %}
+                                  <tr><th>Customer Object</th><td>{{inquiry_obj.User_object}}</td></tr>
+                                {% else %}
+                                <tr><th>Customer Object</th><td>None</td></tr>
+                                {% endif %}
+                                  
+                              </tr>
+          
+                            </tr>
+                          </tbody>
+                        </table>
+                        </div>
+{% endblock %}

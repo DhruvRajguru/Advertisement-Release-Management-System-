@@ -1,0 +1,63 @@
+{% extends 'customer/index.html' %}
+{% load static %}
+
+{% block adcontent %}
+<section id="about" class="section">
+    <div class="container">
+  
+        <div class="row justify-content-center" style="display: block;text-align: center;">
+            <h1>Ad Types</h1>
+            <p style="font-weight: bold;">*Select an ad type from here which you want to publish. Click on category which you want to select.</p>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    {% for i in cat_obj %}
+                        <td> <a href="/customer/select_cateogry/{{i.id}}/">{{i.category_name}}</a></td>
+                    {% endfor %}
+                </tr>
+            </table>
+        </div>
+  
+        <div class="row adtypeout">
+            {% for i in ad_obj %}
+                <div class="adtypein">
+                    <li><a href="/customer/selected_ad_home/{{i.id}}/">{{i.title|truncatechars:18}}</a></li>
+                </div>
+            {% endfor %}
+            
+        </div>
+    
+        <hr>
+    </div>
+   
+    
+    <div class="container">
+        <div class="row justify-content-center">
+            <h1>All Agencies</h1>
+        </div>
+        <div class="row agencyout">
+          {% for i in agency_obj %}
+                <div class="agencyin">
+                    <li style="list-style-type: none;"><img src="/media/{{i.image}}" style="height: 150px;width: 150px;"></li>
+                    {{i.agency_name}}<br>
+                    Eshtablished Year : {{i.e_year|date:"d/m/Y"}}<br>
+                    Owner Name : {{i.owner_name}}
+                </div>
+          {% endfor %}
+            
+        </div>
+    </div>
+</section>
+<script>
+    window.onload = function() {
+      {% if scroll_to_about %}
+        var aboutSection = document.getElementById('about');
+        if (aboutSection) {
+          aboutSection.scrollIntoView();
+        }
+      {% endif %}
+    };
+</script>
+{% endblock %}
+

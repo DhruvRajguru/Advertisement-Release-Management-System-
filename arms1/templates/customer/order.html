@@ -1,0 +1,312 @@
+{% load static %}
+
+<!doctype html>
+<html class="no-js" lang="en">
+    
+<!-- Mirrored from template.hasthemes.com/koparion/koparion/login.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 05 Jan 2022 05:55:33 GMT -->
+<head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ADVIBE site</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+       
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'customer/img/favicon.png' %}">
+
+    <!-- all css here -->
+    <!-- bootstrap v3.3.6 css -->          
+    <link rel="stylesheet" href="{% static 'customer/css/bootstrap.min.css' %}">    
+    <!-- animate css -->
+    <link rel="stylesheet" href="{% static 'customer/css/animate.css' %}">
+    <!-- meanmenu css -->
+    <link rel="stylesheet" href="{% static 'customer/css/meanmenu.min.css' %}">
+    <!-- owl.carousel css -->
+    <link rel="stylesheet" href="{% static 'customer/css/owl.carousel.css' %}">
+    <!-- font-awesome css -->
+    <link rel="stylesheet" href="{% static 'customer/css/font-awesome.min.css' %}">
+    <!-- flexslider.css-->
+    <link rel="stylesheet" href="{% static 'customer/css/flexslider.css' %}">
+    <!-- chosen.min.css-->
+    <link rel="stylesheet" href="{% static 'customer/css/chosen.min.css' %}">
+    <!-- style css -->
+    <link rel="stylesheet" href="{% static 'customer/style.css' %}">
+    <!-- responsive css -->
+    <link rel="stylesheet" href="{% static 'customer/css/responsive.css' %}">
+    <!-- modernizr css -->
+    <script src="{% static 'customer/js/vendor/modernizr-2.8.3.min.js' %}"></script>
+    <style>
+        .btn{
+            background-color: rgb(16, 16, 16);
+            color: whitesmoke;
+            font-weight: bolder;
+            width: 70%;
+        }
+        .btn:hover{
+            background-color: rgb(38, 38, 38);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            color: whitesmoke;
+            font-weight: bolder;
+        }
+    </style>
+    </head>
+    <body class="login">
+        <!--[if lt IE 8]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+        <![endif]-->
+
+        <!-- Add your site or application content here -->
+		<!-- header-area-start -->
+        <header>
+            {% include 'customer/common/header.html' %}
+		</header>
+		<!-- header-area-end -->
+		<!-- breadcrumbs-area-start -->
+		<div class="breadcrumbs-area mb-70">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="breadcrumbs-menu">
+							<ul>
+								<li><a href="/">Home</a></li>
+								<li><a href="#" class="active">ad</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- breadcrumbs-area-end -->
+		<!-- user-login-area-start -->
+		<div class="container" style="margin-bottom: 10%;" >
+        
+            <br><br>         
+            <div class="row align-items-center">
+                <div class="col-6 mx-auto ">
+                    <div class="card shadow">
+                        <div class="card-body d-flex flex-column align-items-center">
+                            <h1 class="card-title text-center pb-4">Order</h1>
+                            {% if result %}
+                                <form class="contact_form" method="post" action="/customer/order_store/{{result.id}}" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                      <!-- Email input -->
+    
+                                <div class="row">
+                                    
+
+                                      <div class="col-md-12 mb-4">
+                                        <div class="form-outline">
+                                          <label for="odate" class="control-label col-lg-3">Title</label>
+                                          <input class=" form-control"  name="title" value="{{result.title}}" readonly id="odate" minlength="2" type="text" required="">
+                                          </div>
+                                      </div>
+                                
+    
+                                    <div class="col-md-12 mb-5">
+                                      <div class="form-outline">
+                                        <label for="subject" class="control-label col-lg-3">Subject</label>
+                                        <input class=" form-control"  name="subject" id="subject" minlength="2" type="text" required="">
+                                      </div>
+                                    </div>
+    
+                                    <div class="col-md-12 mb-4">
+                                      <div class="form-outline">
+                                        <label for="description" class="control-label col-lg-3">Description</label>
+                                        <textarea  class=" form-control"  name="description" id="description" rows="5"></textarea>
+                                      </div>
+                                    </div>
+
+                                    <div class="col-md-12 mb-4">
+                                        <div class="form-outline">
+                                          <label for="odate" class="control-label col-lg-3">Size</label>
+                                          <input class=" form-control" value="{{result.size}}" readonly  name="size" id="odate" minlength="2" type="text" required="">
+                                          </div>
+                                      </div>
+                                      
+                                      <div class="col-md-12 mb-4">
+                                        <div class="form-outline">
+                                          <label for="odate" class="control-label col-lg-3">Page No.</label>
+                                          <input class=" form-control" value="{{result.adpage}}" readonly  name="pageno" id="odate" minlength="2" type="text" required="">
+                                          </div>
+                                      </div>
+    
+                                    <div class="col-md-12 mb-5">
+                                      <div class="form-outline">
+                                        <label for="image" class="control-label col-lg-3">Image</label>
+                                        <input class=" form-control"  name="image" id="image" minlength="2" type="file" required="">
+                                      </div>
+                                    </div>
+
+                                    <div class="col-md-12 mb-4">
+                                      <div class="form-outline">
+                                        <label for="odate" class="control-label col-lg-3">Publish Mode</label>
+                                        <input class=" form-control" value="{{result.mode}}" readonly  name="mode" id="odate" type="text" required="">
+                                        </div>
+                                    </div>
+    
+                                    <div class="col-md-12 mb-4">
+                                        <div class="form-outline">
+                                          <label for="odate" class="control-label col-lg-3">Publish Date</label>
+                                          <input class=" form-control"  name="date" id="date" minlength="2" type="date" required="">
+                                          <small>**Select the date when you want to publish your ad**</small>
+                                          </div>
+                                      </div>
+    
+                                </div>
+    
+                                      <!-- 2 column grid layout for inline styling -->
+                                <div class="col-lg-12 mb-2" align="center">
+                                    <input type="submit" class="btn text-center" value="Submit" align="center">
+                                </div> 
+                                      
+                                </form> 
+                            {% else %}
+                            <form class="contact_form" method="post" action="/customer/custome_order_store/" enctype="multipart/form-data">
+                              {% csrf_token %}
+                                <!-- Email input -->
+
+                          <div class="row">
+                              
+
+                                <div class="col-md-12 mb-4">
+                                  <div class="form-outline">
+                                    <label for="odate" class="control-label col-lg-3">Title</label>
+                                    <input class=" form-control"  name="title" value="{{request.session.title}}" readonly id="odate" minlength="2" type="text" required="">
+                                    </div>
+                                </div>
+                          
+
+                              <div class="col-md-12 mb-5">
+                                <div class="form-outline">
+                                  <label for="subject" class="control-label col-lg-3">Subject</label>
+                                  <input class=" form-control"  name="subject" id="subject" minlength="2" type="text" required="">
+                                </div>
+                              </div>
+
+                              <div class="col-md-12 mb-4">
+                                <div class="form-outline">
+                                  <label for="description" class="control-label col-lg-3">Description</label>
+                                  <textarea  class=" form-control"  name="description" id="description" rows="5"></textarea>
+                                </div>
+                              </div>
+
+                              <div class="col-md-12 mb-4">
+                                  <div class="form-outline">
+                                    <label for="odate" class="control-label col-lg-3">Size</label>
+                                    <input class=" form-control" value="{{request.session.size}}" readonly  name="size" id="odate" minlength="2" type="text" required="">
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-12 mb-4">
+                                  <div class="form-outline">
+                                    <label for="odate" class="control-label col-lg-3">Page No.</label>
+                                    <input class=" form-control" value="{{request.session.pageno}}" readonly  name="pagno" id="odate" minlength="2" type="text" required="">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 mb-4">
+                                  <div class="form-outline">
+                                    <label for="odate" class="control-label col-lg-4">Selected Agency</label>
+                                    <input class=" form-control" value="{{request.session.agency}}" readonly  name="agency" id="odate" minlength="2" type="text" required="">
+                                  </div>
+                                </div>
+
+                                <div class="col-md-12 mb-4">
+                                  <div class="form-outline">
+                                    <label for="odate" class="control-label col-lg-4">Price</label>
+                                    <input class=" form-control" value=" ₹ {{request.session.price}}" readonly  name="price" id="odate" minlength="2" type="text" required="">
+                                  </div>
+                                </div>
+
+                              <div class="col-md-12 mb-5">
+                                <div class="form-outline">
+                                  <label for="image" class="control-label col-lg-3">Image</label>
+                                  <input class=" form-control"  name="image" id="image" minlength="2" type="file" required="">
+                                </div>
+                              </div>
+
+                              <div class="col-md-12 mb-4">
+                                  <div class="form-outline">
+                                    <label for="odate" class="control-label col-lg-3">Publish Date</label>
+                                    <input class=" form-control"  name="date" id="odate" minlength="2" type="date" required="">
+                                    <small>**Select the date when you want to publish your ad**</small>
+                                    </div>
+                                </div>
+
+                          </div>
+
+                                <!-- 2 column grid layout for inline styling -->
+                          <div class="col-lg-12 mb-2" align="center">
+                              <input type="submit" class="btn text-center" value="Submit" align="center">
+                          </div> 
+                                
+                            </form> 
+                            {% endif %}
+                        </div>
+                    </div>
+    
+                </div>
+            </div>
+        </div>
+        <script>
+          // Get today's date
+          var today = new Date();
+          today.setDate(today.getDate() + 1); // Add one day to today's date
+          var dd = today.getDate();
+          var mm = today.getMonth() + 1; // January is 0!
+          var yyyy = today.getFullYear();
+        
+          if (dd < 10) {
+            dd = '0' + dd;
+          } 
+          if (mm < 10) {
+            mm = '0' + mm;
+          } 
+        
+          today = yyyy + '-' + mm + '-' + dd;
+          
+          // Set the minimum date attribute to tomorrow's date
+          document.getElementById("date").min = today;
+        </script>
+        
+		<!-- user-login-area-end -->
+		 <!-- footer-area-start -->
+    <footer>
+       {% include 'customer/common/footer.html' %}
+    </footer>
+    <!-- footer-area-end -->
+    <!-- Modal -->	
+		 <!-- all js here -->
+    <!-- jquery latest version -->
+    <script src="{% static 'customer/js/vendor/jquery-1.12.4.min.js' %"}></script>
+    <!-- popper js -->
+    <script src="{% static 'customer/js/popper.min.js' %}"></script>
+    <!-- bootstrap js -->
+    <script src="{% static 'customer/js/bootstrap.min.js' %}"></script>
+    <!-- owl.carousel js -->
+    <script src="{% static 'customer/js/owl.carousel.min.js' %}"></script>
+    <!-- meanmenu js -->
+    <script src="{% static 'customer/js/jquery.meanmenu.js' %}"></script>
+    <!-- wow js -->
+    <script src="{% static 'customer/js/wow.min.js' %}"></script>
+    <!-- jquery.parallax-1.1.3.js -->
+    <script src="{% static 'customer/js/jquery.parallax-1.1.3.js' %}"></script>
+    <!-- jquery.countdown.min.js -->
+    <script src="{% static 'customer/js/jquery.countdown.min.js' %}"></script>
+    <!-- jquery.flexslider.js -->
+    <script src="{% static '/customer/js/jquery.flexslider.js' %}"></script>
+    <!-- chosen.jquery.min.js -->
+    <script src="{% static 'customer/js/chosen.jquery.min.js' %}"></script>
+    <!-- jquery.counterup.min.js -->
+    <script src="{% static 'customer/js/jquery.counterup.min.js' %}"></script>
+    <!-- waypoints.min.js -->
+    <script src="{% static 'customer/js/waypoints.min.js' %}"></script>
+    <!-- plugins js -->
+    <script src="{% static 'customer/js/plugins.js' %}"></script>
+    <!-- main js -->
+    <script src="{% static 'customer/js/main.js' %}"></script>
+    </body>
+
+<!-- Mirrored from template.hasthemes.com/koparion/koparion/login.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 05 Jan 2022 05:55:33 GMT -->
+</html>

@@ -1,0 +1,29 @@
+{% extends 'myadmin/common/layout1.html' %}
+{% block content %}
+<div class="graphs">
+                    <h3 class="blank1" style="text-align: center;">AD-CATEGORY DELETE</h3>
+                        <div class="tab-content">
+                        <div class="tab-pane active" id="horizontal-form">
+                            {% if messages %} {% for message in messages %}
+<div class="alert alert-{{ message.tags }}">{{ message }}</div>
+{% endfor %} {% endif %}
+                            <form action="/myadmin/ad_category_delete_action/"method="post"class="form-horizontal">
+                                {% csrf_token %}
+                                <div class="form-group">
+                                    
+                                    <div class="col-sm-8">
+                                      <h1>Are you sure? Do you want to delete this record?</h1>
+                                    </div>
+                                </div>
+                                <input type="number" name="cat_id" class="form-control1" hidden value="{{cat_obj.id}}" id="disabledinput" placeholder="Enter Title">
+
+                                <div class="row">
+                                <div class="col-sm-8 col-sm-offset-2">
+                                    <button class="btn-success btn" style="padding-top: 8px;padding-bottom: 8px;" type="submit">Yes</button>
+                                    <a href="/myadmin/deshboard/"  class="btn-default btn">No</a>
+                                </div>
+                            </div>
+                            </form>
+                        </div>
+                    </div>
+{% endblock %}

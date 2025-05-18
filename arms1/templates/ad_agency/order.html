@@ -1,0 +1,60 @@
+{% extends 'ad_agency/common/layout1.html' %}
+{% load static %}
+{% block content %}
+<div class="panel-body1">
+                       <table class="table">
+                        <h1 style="Text-align:center;">ORDER TABLE</h1>
+                         <thead>
+                            <tr>
+                              <th>OrderID</th>
+                              <th>Size</th>
+                              <th>PageNo</th>
+                              <th>Publish Date</th>
+                              <th>User</th>
+                              <th>View Details</th>
+                              <th>Message*</th>
+                              <!-- 
+                              <th>Price</th>
+                              <th>Description</th>
+                              <th>Page_No</th>
+                              <th>Ad_Date</th>
+                              <th>Order_Date</th>
+                              <th>Date</th>
+                              <th>UserID</th>
+                              <th>AgencyID</th>
+                              <th>Edit</th>
+                              <th>Delete</th> -->
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {% for item in order_obj %}
+                            <tr>
+                                  <th scope="row">{{item.id}}</th>
+                                  <td>{{item.size}}</td>
+                                  <td>{{item.page_no}}</td>
+                                  <td>{{item.publish_date|date:"d/m/Y"}}</td>
+                                  <td>{{item.customers}}</td>
+                                  
+                                  <td><button style="background-color:rgb(51, 135, 231);border-style:none;"><a href="/ad_agency/view_detail_order/{{item.id}}"style="color: white;">View Details</a></button></td>
+                                 {% if item.is_canceled %} 
+                                  <td><b style="color: red;">Order Canceled</b></td>
+                                  {% endif %}
+                                  <!-- 
+                                    <td></td>
+                                  <td>xyzewsrdtfgyhwasedryguhasertyuioytrsdfghhvcdrtyujwertghjm3ertghnertyjsdfghjrtyukzxcvbnm,asdfghjkwertyuityu</td>
+                                  <td>1</td> 
+                                  <td>23/08/2023</td>
+                                  <td>21/08/2023</td>
+                                  <td>23/03/2023</td>
+                                  <td>1</td>
+                                  <td>1</td>
+                                  <td></td>
+                                  <td></td> -->
+                           
+          
+                            </tr>
+                          {% endfor %}
+                          </tbody>
+                        </table>
+                        </div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'myadmin/common/layout1.html' %}
+{% load static %}
+{% block content %}
+<div class="panel-body1">
+                       <table class="table">
+                        <h1 style="Text-align:center;"> FEEDBACK TABLE</h1>
+                         
+                          <tbody>
+                            <tr>
+                              <tr><th>Feedback_Id</th><td>{{feedback_obj.id}}</td></tr>
+                              <tr> <th>Message</th><td>{{feedback_obj.message}}</td></tr>
+                              <tr><th>Rating</th><td>{{feedback_obj.rating}}</td></tr>
+                              <tr><th>Date</th><td>{{feedback_obj.feedback_date}}</td></tr>
+                              <tr><th>User_Id</th><td>{{feedback_obj.user_id}}</td></tr>
+                              <tr><th><button style="background-color:red;color:white;border-style: none;">Delete</th></button> </tr>
+                            </tr>
+                          </tbody>
+                        </table>
+                        </div>
+{% endblock %}

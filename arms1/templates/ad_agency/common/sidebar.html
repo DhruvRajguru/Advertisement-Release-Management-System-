@@ -1,0 +1,30 @@
+{% load static %}
+<ul class="nav nav-pills nav-stacked custom-nav">
+
+                        <li class="active"><a href="/ad_agency/deshboard"><i class="fa fa-dashboard"></i><span>Dashboard</span></a></li>
+
+                        <li class="menu-list">
+                            <a href="#"><i class="fa fa-plus"></i>
+                                <span>Manage Size for Ads</span></a>
+                                <ul class="sub-menu-list">
+                                    <li><a href="/ad_agency/add_size_page/">Add New Size</a> </li>
+                                    <li><a href="/ad_agency/all_size/">All Size</a></li>
+                                </ul>
+                        </li>
+
+                        <li class="menu-list">
+                            <a href="#"><i class="fa fa-edit"></i>
+                                <span>Manage News Ad-type</span></a>
+                                <ul class="sub-menu-list">
+                                    <li><a href="/ad_agency/add_ad_type">Add New News-Ad-Type</a> </li>
+                                    <li><a href="/ad_agency/all_ad_type">All Ad-Type</a></li>
+                                </ul>
+                        </li>
+
+                        
+                        <li class=""><a href="/ad_agency/order"><i class="fa fa-list"></i><span>Order</span></a></li>
+
+
+                         <li class="active"><a href="/ad_agency/logoutagency/{{request.session.agency_id}}/"><i class="fa fa-sign-out"></i><span>Sign Out</span></a></li>
+                       
+                    </ul>

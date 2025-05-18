@@ -1,0 +1,58 @@
+{% extends 'myadmin/common/layout1.html' %}
+{% load static %}
+{% block content %}
+<div class="panel-body1">
+                       <table class="table">
+                        <h1 style="Text-align:center;">USER TABLE</h1>
+                         <thead>
+                            <tr>
+                              <th>UserID</th>
+                              <th>FirstName</th>
+                              <th>LastName</th>
+                              <th>Email</th>
+                              <th>PhoneNo.</th>
+                              <th>View Details</th>
+                              
+                              <!-- 
+                                th>Email</th>
+                              <th>Password</th>
+                              <th>PhoneNo</th>
+                              <th>Date of Account Creation</th>
+                                <th>Address</th>
+                              
+                                <th>Area_ID</th>
+                                <th>Password</th>
+                              <th>Edit</th>
+                              <th>Delete</th> -->
+                            </tr>
+                          </thead>
+                          <tbody>
+                          {% for c in customer_obj %}
+                            <tr>
+                                  <th scope="row">{{c.id}}</th>
+                                  <td>{{c.firstname}}</td>
+                                  <td>{{c.lastname}}</td>
+                                  <td>{{c.email}}</td>
+                                  <td>{{c.phone}}</td>
+                                  
+                                  <td><button style="background-color:rgb(51, 135, 231);border-style:none;"><a href="{% url 'view_detail_user' c.id %}"style="color:white;">View Details</a></button></td>
+                                  <!-- 
+                                    <td>{{c.email}}</td>
+                                  <td>{{c.password}}</td>
+                                  <td>{{c.phone}}</td>
+                                  <td>{{c.is_created}}</td>
+
+                                  <td>xyzewsrdtfgyhwasedryguhasertyuioytrsdfghhvcdrtyujwertghjm3ertghnertyjsdfghjrtyukzxcvbnm,asdfghjkwertyuityu</td>
+                                  
+                                   <td>1</td> 
+                                  <td>*******</td>
+                                  <td>Edit</td>
+                                  <td>Delete</td> -->
+                              
+          
+                            </tr>
+                          {% endfor %}
+                          </tbody>
+                        </table>
+                        </div>
+{% endblock %}

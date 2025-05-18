@@ -1,0 +1,45 @@
+{% extends 'myadmin/common/layout1.html' %}
+{% load static %}
+{% block content %}
+<div class="panel-body1">
+                       <table class="table">
+                        <h1 style="Text-align:center;"> FEEDBACK TABLE</h1>
+                         <thead>
+                            <tr>
+                              <th>Feedback_Id</th>
+                              <th>Message</th>
+                              <th>Rating</th>
+                              <th>Date</th>
+                              <th>User</th>
+                              <!-- 
+                                <th>Rating</th>
+
+                              <th>Date</th>
+                              <th>User_Id</th>
+                              <th>Agency_Id</th>
+                              <th>Edit</th>
+                              <th>Delete</th> -->
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {% for i in feedback_obj %}
+                            <tr>
+                              <th scope="row">{{i.id}}</th>
+                              <td>{{i.message}}</td>
+                              <td>{{i.rating}}</td>
+                              <td>{{i.feedback_date|date:"d/m/Y"}}</td>
+                              <td>{{i.user_id}}</td>
+                              <!-- 
+                                <td>******</td>
+
+                              <td>28/09/2023</td>
+                              <td>1</td>
+                              <td>1</td>
+                              <td>Edit</td>
+                              <td>Delete</td> -->
+                            </tr>
+                            {% endfor %}
+                          </tbody>
+                        </table>
+                        </div>
+{% endblock %}
