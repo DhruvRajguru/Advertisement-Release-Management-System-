@@ -4,9 +4,10 @@ A Django-based web application for managing advertisement offerings and customer
 
 ## Technology
 
-- Python
-- Django 5.0.2 (as referenced in the project settings)
+- Python 3.11 or 3.12 recommended
+- Django 5.0.2
 - MySQL
+- `mysqlclient` (Django's MySQL database driver)
 - HTML, CSS and JavaScript templates/static assets
 
 ## Project structure
@@ -18,6 +19,8 @@ The Django project is in `arms1/`.
 - `customer/` — customer-facing pages and order workflows
 - `media/` — uploaded and supporting media files
 - `manage.py` — Django management entry point
+- `requirements.txt` — Python dependencies
+- `.env.example` — environment-variable template
 
 ## Implemented areas visible in the source
 
@@ -33,28 +36,29 @@ The exact behavior of each workflow depends on the current implementation and it
 ## Local setup
 
 1. Install Python and MySQL.
-2. Create a virtual environment and install Django 5.0.2 plus the MySQL database driver required by your Python environment.
-3. Create a MySQL database named `arms1`.
-4. Set the environment variables below before starting the application.
-5. From the `arms1` directory, run the migrations and start Django.
+2. Create and activate a virtual environment.
+3. Install the dependencies from `requirements.txt`.
+4. Create a MySQL database named `arms1`.
+5. Configure the environment variables listed below.
+6. From the `arms1/` directory, run migrations and start the development server.
 
 ```bash
 python -m venv .venv
-# Windows:
-.venv\\Scripts\\activate
+# Windows PowerShell:
+.venv\\Scripts\\Activate.ps1
 # macOS/Linux:
 source .venv/bin/activate
 
-pip install "Django==5.0.2"
+pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
 
-Install the MySQL driver used by your environment if it is not already available. The repository does not currently include a dependency lock or requirements file, so the complete dependency list should be verified before deployment.
+On Windows, `mysqlclient` may require a compatible build environment or prebuilt wheel. Use a supported Python version and follow the mysqlclient installation guidance if pip cannot build it.
 
 ## Environment configuration
 
-The Django settings read database and email credentials from environment variables. Do not commit real credentials or a `.env` file.
+Copy `.env.example` to a local file named `.env` and set the values for your machine. The project currently reads environment variables directly through `os.environ`; it does **not** automatically load a `.env` file. Export the variables in your terminal or configure them in your IDE before running Django.
 
 | Variable | Purpose |
 | --- | --- |
@@ -69,12 +73,16 @@ The database name, host, port and database username are configured in `arms1/arm
 
 ## Security notes
 
-- Use a unique secret key outside development.
+- Use a unique, randomly generated secret key outside development.
 - Keep `DJANGO_DEBUG=False` in production.
 - Restrict `DJANGO_ALLOWED_HOSTS` to the domains used by the deployment.
-- Rotate any credentials that were previously committed to version control.
+- Never commit real credentials or local environment files.
+- Rotate credentials that were previously committed to version control.
 - Review database contents and uploaded media before publishing or deploying this project.
 
-## Current limitations
+## Known limitations and next steps
 
-This repository does not yet provide a verified dependency manifest or a complete deployment guide. Validate the application locally, review its configuration, and add tests before using it in production.
+- The current agency login implementation compares a stored password directly; agency password hashing and a secure authentication flow are required before production use.
+- Review customer and agency authorization checks, object ownership checks, and POST-only state-changing actions.
+- Configure HTTPS, secure cookies, email delivery, and production static/media storage before deployment.
+- Run Django's system checks and add automated tests before treating the application as production-ready.
